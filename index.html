@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<title>Gold Data - ISP Expo Valencia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1e45;--navy-mid:#0d2560;
+  --gold:#D4A82A;--gold-light:#F0C840;
+  --gold-pale:rgba(212,168,42,0.1);
+  --white:#ffffff;--off-white:#f8f9ff;
+  --gray:#6b7280;--light:#e8ecf8;
+  --success:#16a34a;--danger:#dc2626;
+  --border:rgba(11,30,69,0.12);
+  --border-gold:rgba(212,168,42,0.35);
+  --shadow:0 2px 16px rgba(11,30,69,0.08);
+  --shadow-md:0 4px 24px rgba(11,30,69,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:"Montserrat",sans-serif;background:var(--off-white);color:var(--navy);min-height:100vh;}
+
+/* HEADER */
+.header{
+  background:var(--navy-mid);
+  padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 20px rgba(11,30,69,0.3);
+}
+.hlogo{
+  width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:900;color:var(--navy);margin-right:10px;flex-shrink:0;
+}
+.hinfo .hbrand{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1px;}
+.hinfo .hevent{font-size:9px;font-weight:600;color:rgba(255,255,255,0.5);letter-spacing:0.5px;}
+.hcount{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy);font-size:11px;font-weight:800;
+  padding:5px 12px;border-radius:18px;letter-spacing:0.5px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;background:var(--white);
+  border-bottom:2px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.tbtn{
+  flex:1;padding:13px 8px;background:none;border:none;
+  color:var(--gray);font-family:"Montserrat",sans-serif;
+  font-size:11px;font-weight:700;cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  transition:all 0.2s;white-space:nowrap;
+}
+.tbtn.active{color:var(--navy);border-bottom-color:var(--gold);}
+.tbtn:hover{color:var(--navy);}
+
+/* CONTENT */
+.content{padding:18px;max-width:580px;margin:0 auto;}
+.tc{display:none;}
+.tc.active{display:block;}
+
+/* SECTION TITLE */
+.stitle{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+.ssub{font-size:11px;color:var(--gray);margin-bottom:18px;}
+
+/* FORM */
+.fg{margin-bottom:14px;}
+.flabel{display:block;font-size:9.5px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.req{color:var(--danger);}
+.fi,.fs,.fta{
+  width:100%;background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:10px;padding:12px 14px;
+  color:var(--navy);font-family:"Montserrat",sans-serif;
+  font-size:14px;font-weight:500;
+  transition:border-color 0.2s;-webkit-appearance:none;
+  box-shadow:var(--shadow);
+}
+.fi::placeholder{color:rgba(11,30,69,0.25);}
+.fi:focus,.fs:focus,.fta:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-pale);}
+.fs option{background:white;color:var(--navy);}
+.fta{min-height:75px;resize:vertical;}
+
+/* DIVIDER */
+.div{height:1px;background:var(--border);margin:18px 0;}
+
+/* GIFTS */
+.gtitle{font-size:9.5px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.tlabel{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;padding:5px 10px;border-radius:6px;display:inline-block;}
+.tgold{background:rgba(255,215,0,0.15);color:#b45309;}
+.tsilver{background:rgba(148,163,184,0.15);color:#475569;}
+.tbronze{background:rgba(180,83,9,0.12);color:#7c3a10;}
+.ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px;margin-top:8px;}
+.gbtn{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:11px;padding:12px 10px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  font-family:"Montserrat",sans-serif;
+  color:var(--gray);font-size:11px;font-weight:600;text-align:left;
+  box-shadow:var(--shadow);transition:all 0.2s;
+}
+.gbtn.sel{background:var(--gold-pale);border-color:var(--gold);color:var(--navy);}
+.gico{font-size:20px;flex-shrink:0;}
+.gnm{font-size:10.5px;line-height:1.3;color:inherit;}
+
+/* SUBMIT */
+.bsub{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--navy-mid),var(--navy));
+  color:var(--white);border:none;border-radius:12px;
+  font-family:"Montserrat",sans-serif;font-size:14px;font-weight:800;
+  cursor:pointer;box-shadow:0 4px 18px rgba(11,30,69,0.3);
+  margin-top:4px;transition:all 0.2s;
+}
+.bsub:active{transform:scale(0.98);}
+.bsub-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);}
+
+/* TOAST */
+.toast{
+  position:fixed;top:75px;left:50%;transform:translateX(-50%);
+  background:var(--success);color:white;
+  padding:11px 22px;border-radius:22px;
+  font-size:12px;font-weight:700;
+  z-index:200;opacity:0;transition:opacity 0.3s;
+  white-space:nowrap;box-shadow:0 4px 16px rgba(22,163,74,0.4);
+}
+.toast.show{opacity:1;}
+.toast.err{background:var(--danger);box-shadow:0 4px 16px rgba(220,38,38,0.4);}
+
+/* LIST */
+.lhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.bexp{
+  background:var(--gold-pale);border:1.5px solid var(--border-gold);
+  color:var(--navy);padding:7px 14px;border-radius:18px;
+  font-family:"Montserrat",sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;
+}
+.bwa{
+  background:rgba(37,211,102,0.1);border:1.5px solid rgba(37,211,102,0.3);
+  color:#15803d;padding:7px 14px;border-radius:18px;
+  font-family:"Montserrat",sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;margin-left:6px;
+}
+.fbar{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;}
+.fchip{
+  padding:6px 12px;border-radius:16px;font-size:10.5px;font-weight:600;
+  border:1.5px solid var(--border);background:var(--white);color:var(--gray);
+  cursor:pointer;font-family:"Montserrat",sans-serif;transition:all 0.2s;
+  box-shadow:var(--shadow);
+}
+.fchip.active{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.lcbar{font-size:10.5px;color:var(--gray);margin-bottom:14px;}
+.lcbar span{color:var(--gold);font-weight:700;}
+.lcard{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:13px;padding:15px;margin-bottom:11px;
+  position:relative;box-shadow:var(--shadow);
+}
+.lcard:hover{border-color:var(--border-gold);}
+.lname{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:2px;}
+.lrole{font-size:11px;color:var(--gold);font-weight:600;margin-bottom:7px;}
+.lmeta{font-size:10.5px;color:var(--gray);line-height:1.7;}
+.lgifts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.ltag{
+  background:var(--gold-pale);border:1px solid var(--border-gold);
+  color:var(--navy);font-size:9.5px;font-weight:600;
+  padding:2px 8px;border-radius:9px;
+}
+.ldel{
+  position:absolute;top:11px;right:11px;
+  background:var(--light);border:none;border-radius:50%;
+  width:24px;height:24px;color:var(--gray);font-size:12px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.empty{text-align:center;padding:48px 18px;color:var(--gray);}
+.eico{font-size:48px;margin-bottom:10px;}
+.etxt{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+
+/* HELP */
+.hcard{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:13px;padding:18px;margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.hcard h3{
+  font-size:12px;font-weight:800;color:var(--navy);
+  margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.hcard li,.hcard p{font-size:11.5px;color:var(--gray);line-height:1.7;margin-bottom:5px;}
+.hcard ol,.hcard ul{padding-left:16px;}
+.watpl{
+  background:rgba(37,211,102,0.06);border:1px solid rgba(37,211,102,0.2);
+  border-radius:9px;padding:12px;font-size:10.5px;
+  color:var(--gray);line-height:1.8;margin-top:9px;font-family:monospace;
+}
+.alert{
+  background:rgba(212,168,42,0.08);border:1.5px solid var(--border-gold);
+  border-radius:10px;padding:12px 14px;margin-bottom:16px;
+  font-size:11.5px;color:var(--navy);font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div style="display:flex;align-items:center;flex:1;">
+    <div class="hlogo">G</div>
+    <div class="hinfo">
+      <div class="hbrand">GOLD DATA</div>
+      <div class="hevent">ISP EXPO VALENCIA &bull; JUNIO 4-6 &bull; VENEZUELA</div>
+    </div>
+  </div>
+  <div class="hcount" id="hcount">0 LEADS</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tbtn active" id="tbtn-form" onclick="doTab('form')">&#10011; Nuevo</button>
+  <button class="tbtn" id="tbtn-list" onclick="doTab('list')">&#128203; Registros</button>
+  <button class="tbtn" id="tbtn-help" onclick="doTab('help')">&#8505; Ayuda</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div class="content">
+
+<!-- FORM TAB -->
+<div id="tab-form" class="tc active">
+  <div class="stitle">Nuevo Contacto</div>
+  <div class="ssub">Llena los datos del visitante al stand</div>
+
+  <div class="fg"><label class="flabel">Nombre completo <span class="req">*</span></label>
+    <input class="fi" id="fn" type="text" placeholder="Ej: Maria Gonzalez" autocomplete="off"></div>
+  <div class="fg"><label class="flabel">Cargo / Titulo <span class="req">*</span></label>
+    <input class="fi" id="fr" type="text" placeholder="Ej: Director de TI" autocomplete="off"></div>
+  <div class="fg"><label class="flabel">Empresa <span class="req">*</span></label>
+    <input class="fi" id="fc" type="text" placeholder="Ej: NetVenezuela ISP" autocomplete="off"></div>
+  <div class="fg"><label class="flabel">Email</label>
+    <input class="fi" id="fe" type="email" placeholder="correo@empresa.com" autocomplete="off"></div>
+  <div class="fg"><label class="flabel">Telefono / WhatsApp</label>
+    <input class="fi" id="fp" type="tel" placeholder="+58 412 000 0000" autocomplete="off"></div>
+  <div class="fg"><label class="flabel">Ciudad / Estado</label>
+    <select class="fs" id="fct">
+      <option value="">- Seleccionar -</option>
+      <option>Valencia / Carabobo</option><option>Caracas</option>
+      <option>Maracaibo</option><option>Barquisimeto</option>
+      <option>Maracay</option><option>Puerto Ordaz</option>
+      <option>Merida</option><option>Barcelona / Anzoategui</option>
+      <option>Otro estado Venezuela</option>
+      <option>Colombia</option><option>Mexico</option>
+      <option>Estados Unidos</option><option>Otro pais</option>
+    </select>
+  </div>
+  <div class="fg"><label class="flabel">Interes principal</label>
+    <select class="fs" id="fi">
+      <option value="">- Seleccionar -</option>
+      <option>IP Transit</option><option>Dedicated Internet (DIA)</option>
+      <option>Ethernet / EVPL</option><option>SD-WAN</option>
+      <option>Cloud Connect</option><option>Wavelength / DWDM</option>
+      <option>Broadcast y Media</option><option>Dark Fiber</option>
+      <option>Gemini Mirrorhaul</option><option>Cable Submarino MANTA</option>
+      <option>ISP / Carrier Services</option><option>General / Exploracion</option>
+    </select>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="gtitle">Regalos entregados</div>
+
+  <div class="tlabel tgold">VIP Meeting</div>
+  <div class="ggrid">
+    <button class="gbtn" onclick="tg(this,'Tarjetero Gold Data')">
+      <span class="gico">&#128197;</span><span class="gnm">Tarjetero Gold Data</span></button>
+    <button class="gbtn" onclick="tg(this,'Lentes VIP')">
+      <span class="gico">&#128526;</span><span class="gnm">Lentes</span></button>
+    <button class="gbtn" onclick="tg(this,'Jewelry Box')">
+      <span class="gico">&#128142;</span><span class="gnm">Jewelry Box</span></button>
+    <button class="gbtn" onclick="tg(this,'Shot Glasses VIP')">
+      <span class="gico">&#129347;</span><span class="gnm">Shot Glasses</span></button>
+    <button class="gbtn" onclick="tg(this,'Travel Pillow')">
+      <span class="gico">&#128719;</span><span class="gnm">Travel Pillow</span></button>
+  </div>
+
+  <div class="tlabel tsilver">Stand - conversacion calificada</div>
+  <div class="ggrid">
+    <button class="gbtn" onclick="tg(this,'Lentes Stand')">
+      <span class="gico">&#128526;</span><span class="gnm">Lentes</span></button>
+    <button class="gbtn" onclick="tg(this,'Lock Maleta')">
+      <span class="gico">&#128274;</span><span class="gnm">Lock maleta</span></button>
+    <button class="gbtn" onclick="tg(this,'Utensilio Set')">
+      <span class="gico">&#127860;</span><span class="gnm">Utensilio set</span></button>
+    <button class="gbtn" onclick="tg(this,'Shot Glasses Stand')">
+      <span class="gico">&#129347;</span><span class="gnm">Shot Glasses</span></button>
+  </div>
+
+  <div class="tlabel tbronze">Giveaway general</div>
+  <div class="ggrid">
+    <button class="gbtn" onclick="tg(this,'RFID Protection')">
+      <span class="gico">&#127991;</span><span class="gnm">RFID Protection</span></button>
+    <button class="gbtn" onclick="tg(this,'Libreta + Pluma')">
+      <span class="gico">&#128211;</span><span class="gnm">Libreta + Pluma</span></button>
+  </div>
+
+  <div class="fg"><label class="flabel">Notas</label>
+    <textarea class="fta" id="fno" placeholder="Proximos pasos, nivel de interes, observaciones..."></textarea></div>
+
+  <button class="bsub bsub-gold" onclick="saveLead()">GUARDAR CONTACTO</button>
+</div>
+
+<!-- LIST TAB -->
+<div id="tab-list" class="tc">
+  <div class="lhdr">
+    <div><div class="stitle">Contactos</div><div class="ssub">ISP Expo Valencia 2026</div></div>
+    <div>
+      <button class="bexp" onclick="doCSV()">CSV</button>
+      <button class="bwa" onclick="doWA()">WhatsApp</button>
+    </div>
+  </div>
+  <div class="fbar">
+    <button class="fchip active" id="fc-all" onclick="doFilter(this,'all')">Todos</button>
+    <button class="fchip" id="fc-vip" onclick="doFilter(this,'vip')">VIP</button>
+    <button class="fchip" id="fc-stand" onclick="doFilter(this,'stand')">Stand</button>
+    <button class="fchip" id="fc-general" onclick="doFilter(this,'general')">General</button>
+  </div>
+  <div class="lcbar">Total: <span id="lcnt">0</span> contactos registrados</div>
+  <div id="llist"></div>
+</div>
+
+<!-- HELP TAB -->
+<div id="tab-help" class="tc">
+  <div class="stitle">Instrucciones</div>
+  <div class="ssub">Como usar el sistema en el evento</div>
+
+  <div class="alert">&#9888; Ningun regalo sin registro. Sin excepcion.</div>
+
+  <div class="hcard">
+    <h3>Guardar en el telefono como app</h3>
+    <ul>
+      <li><strong>iPhone:</strong> Safari - compartir - "Anadir a pantalla de inicio"</li>
+      <li><strong>Android:</strong> Chrome - menu - "Anadir a pantalla de inicio"</li>
+      <li>Funciona sin internet una vez guardada</li>
+    </ul>
+  </div>
+  <div class="hcard">
+    <h3>Flujo en el stand</h3>
+    <ol>
+      <li>Saluda y presenta Gold Data</li>
+      <li>Para darte tu regalo, te registro rapidito</li>
+      <li>Llenar el form - menos de 1 minuto</li>
+      <li>Marcar el regalo entregado</li>
+      <li>Guardar - queda en el telefono</li>
+    </ol>
+  </div>
+  <div class="hcard">
+    <h3>Logica de regalos</h3>
+    <ul>
+      <li><strong style="color:#b45309">VIP:</strong> Tarjetero, Lentes, Jewelry Box, Shot Glasses, Travel Pillow</li>
+      <li><strong style="color:#475569">Stand calificado:</strong> Lentes, Lock maleta, Utensilio set, Shot Glasses</li>
+      <li><strong style="color:#7c3a10">Giveaway:</strong> RFID Protection, Libreta + Pluma</li>
+    </ul>
+  </div>
+  <div class="hcard">
+    <h3>Plan B - Sin internet: WhatsApp</h3>
+    <p>Si no carga la app, envia este formato al grupo de WhatsApp del evento:</p>
+    <div class="watpl">
+NUEVO LEAD ISP EXPO VALENCIA 2026
+Nombre: [NOMBRE]
+Cargo: [TITULO]
+Empresa: [EMPRESA]
+Email: [EMAIL]
+Tel: [TELEFONO]
+Ciudad: [CIUDAD]
+Interes: [SERVICIO]
+Regalo: [REGALO]
+Notas: [NOTAS]
+    </div>
+  </div>
+  <div class="hcard">
+    <h3>Exportar datos</h3>
+    <ul>
+      <li>Tab Registros - boton CSV - descarga el archivo</li>
+      <li>Exportar al final de cada dia como backup</li>
+      <li>Si hay varios comerciantes, cada uno exporta el suyo</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<script>
+var LS = "gd-isp-valencia-2026";
+var leads = JSON.parse(localStorage.getItem(LS) || "[]");
+var sg = [];
+var cf = "all";
+
+function doTab(name) {
+  var tabs = ["form","list","help"];
+  for (var i = 0; i < tabs.length; i++) {
+    var tc = document.getElementById("tab-" + tabs[i]);
+    var tb = document.getElementById("tbtn-" + tabs[i]);
+    if (tc) tc.classList.remove("active");
+    if (tb) tb.classList.remove("active");
+  }
+  var el = document.getElementById("tab-" + name);
+  var btn = document.getElementById("tbtn-" + name);
+  if (el) el.classList.add("active");
+  if (btn) btn.classList.add("active");
+  if (name === "list") renderLeads();
+}
+
+function tg(btn, name) {
+  var i = sg.indexOf(name);
+  if (i > -1) {
+    sg.splice(i, 1);
+    btn.classList.remove("sel");
+  } else {
+    sg.push(name);
+    btn.classList.add("sel");
+  }
+}
+
+function showToast(msg, isErr) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast" + (isErr ? " err" : "") + " show";
+  setTimeout(function() { t.classList.remove("show"); }, 2500);
+}
+
+function getTier(g) {
+  var vip = ["Tarjetero Gold Data","Jewelry Box","Travel Pillow"];
+  var stand = ["Lock Maleta","Utensilio Set"];
+  for (var i = 0; i < g.length; i++) {
+    if (vip.indexOf(g[i]) > -1) return "vip";
+  }
+  for (var i = 0; i < g.length; i++) {
+    if (stand.indexOf(g[i]) > -1) return "stand";
+  }
+  return g.length > 0 ? "general" : "none";
+}
+
+function saveLead() {
+  var n = document.getElementById("fn").value.trim();
+  var r = document.getElementById("fr").value.trim();
+  var c = document.getElementById("fc").value.trim();
+  if (!n || !r || !c) {
+    showToast("Nombre, cargo y empresa son obligatorios", true);
+    return;
+  }
+  var lead = {
+    id: Date.now(),
+    ts: new Date().toLocaleString("es-VE"),
+    name: n, role: r, company: c,
+    email: document.getElementById("fe").value.trim(),
+    phone: document.getElementById("fp").value.trim(),
+    city: document.getElementById("fct").value,
+    interest: document.getElementById("fi").value,
+    gifts: sg.slice(),
+    notes: document.getElementById("fno").value.trim(),
+    tier: getTier(sg)
+  };
+  leads.push(lead);
+  localStorage.setItem(LS, JSON.stringify(leads));
+  upCount();
+  resetForm();
+  showToast("Contacto guardado correctamente");
+}
+
+function resetForm() {
+  ["fn","fr","fc","fe","fp","fno"].forEach(function(id) {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("fct").selectedIndex = 0;
+  document.getElementById("fi").selectedIndex = 0;
+  sg = [];
+  document.querySelectorAll(".gbtn.sel").forEach(function(b) {
+    b.classList.remove("sel");
+  });
+}
+
+function upCount() {
+  var n = leads.length;
+  document.getElementById("hcount").textContent = n + " LEAD" + (n !== 1 ? "S" : "");
+  var lc = document.getElementById("lcnt");
+  if (lc) lc.textContent = n;
+}
+
+function doFilter(btn, type) {
+  cf = type;
+  document.querySelectorAll(".fchip").forEach(function(c) {
+    c.classList.remove("active");
+  });
+  btn.classList.add("active");
+  renderLeads();
+}
+
+function renderLeads() {
+  var ll = document.getElementById("llist");
+  var lc = document.getElementById("lcnt");
+  var f = leads.filter(function(l) {
+    return cf === "all" || l.tier === cf;
+  });
+  if (lc) lc.textContent = f.length;
+  if (!f.length) {
+    ll.innerHTML = "<div class='empty'><div class='eico'>&#128203;</div><div class='etxt'>Sin contactos aun</div><p style='font-size:12px;color:#6b7280;'>Los leads registrados apareceran aqui</p></div>";
+    return;
+  }
+  var h = "";
+  f.slice().reverse().forEach(function(l) {
+    var ti = l.tier === "vip" ? "VIP" : l.tier === "stand" ? "Stand" : "General";
+    var gh = l.gifts.map(function(g) {
+      return "<span class='ltag'>" + g + "</span>";
+    }).join("");
+    h += "<div class='lcard'>" +
+      "<button class='ldel' onclick='delLead(" + l.id + ")'>&#10005;</button>" +
+      "<div class='lname'>" + l.name + "</div>" +
+      "<div class='lrole'>" + ti + " - " + l.role + " - " + l.company + "</div>" +
+      "<div class='lmeta'>" +
+      (l.email ? l.email + "<br>" : "") +
+      (l.phone ? l.phone + "<br>" : "") +
+      (l.city ? l.city + "<br>" : "") +
+      (l.interest ? l.interest + "<br>" : "") +
+      l.ts +
+      "</div>" +
+      (gh ? "<div class='lgifts'>" + gh + "</div>" : "") +
+      (l.notes ? "<div style='margin-top:7px;font-size:10.5px;color:#6b7280;'>" + l.notes + "</div>" : "") +
+      "</div>";
+  });
+  ll.innerHTML = h;
+}
+
+function delLead(id) {
+  if (!confirm("Eliminar este contacto?")) return;
+  leads = leads.filter(function(l) { return l.id !== id; });
+  localStorage.setItem(LS, JSON.stringify(leads));
+  upCount();
+  renderLeads();
+}
+
+function doCSV() {
+  if (!leads.length) { showToast("Sin leads para exportar", true); return; }
+  var h = ["Timestamp","Nombre","Cargo","Empresa","Email","Telefono","Ciudad","Interes","Regalos","Tier","Notas"];
+  var r = leads.map(function(l) {
+    return [l.ts,l.name,l.role,l.company,l.email,l.phone,l.city,l.interest,l.gifts.join("|"),l.tier,l.notes]
+      .map(function(v) { return '"' + (v || "").replace(/"/g, '""') + '"'; })
+      .join(",");
+  });
+  var blob = new Blob(["\uFEFF" + h.join(",") + "\n" + r.join("\n")], {type:"text/csv;charset=utf-8;"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "GoldData_ISPExpoValencia2026.csv";
+  a.click();
+  showToast("CSV descargado");
+}
+
+function doWA() {
+  if (!leads.length) { showToast("Sin leads para enviar", true); return; }
+  var msg = "LEADS ISP EXPO VALENCIA 2026 - GOLD DATA\n\n";
+  leads.forEach(function(l, i) {
+    msg += "LEAD #" + (i + 1) + "\n" +
+      "Nombre: " + l.name + "\n" +
+      "Cargo: " + l.role + "\n" +
+      "Empresa: " + l.company + "\n" +
+      (l.email ? "Email: " + l.email + "\n" : "") +
+      (l.phone ? "Tel: " + l.phone + "\n" : "") +
+      (l.city ? "Ciudad: " + l.city + "\n" : "") +
+      (l.interest ? "Interes: " + l.interest + "\n" : "") +
+      (l.gifts.length ? "Regalo: " + l.gifts.join(", ") + "\n" : "") +
+      (l.notes ? "Notas: " + l.notes + "\n" : "") +
+      "\n";
+  });
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+
+upCount();
+</script>
+</body>
+</html>
